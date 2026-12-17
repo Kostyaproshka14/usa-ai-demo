@@ -35,7 +35,7 @@ async def chat(request: Request):
         method="POST"
     )
     try:
-        with urllib.request.urlopen(req, timeout=40) as r:
+        with urllib.request.urlopen(req, timeout=45) as r:
             text = json.loads(r.read().decode())["choices"][0]["message"]["content"].strip()
     except urllib.error.HTTPError as e:
         return JSONResponse(status_code=502, content={"detail": f"GPTunneL error {e.code}"})
