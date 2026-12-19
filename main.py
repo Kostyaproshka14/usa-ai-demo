@@ -1,9 +1,21 @@
-import os, json, urllib.request, urllib.error
+import os, json, time, threading, urllib.request, urllib.error
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 
 app = FastAPI()
 API_URL = "https://" + "gptunnel.ru/v1/chat/completions"
+
+def keep_alive():
+    while True:
+        time.sleep(600)
+        try:
+            urllib.request.urlopen("https://fastreply-ai.online", timeout=10)
+        except Exception:
+            pass
+
+@app.on_event("startup")
+def start_pinger():
+    threading.Thread(target=keep_alive, daemon=True).start()
 
 SECURITY_RULES = (
     "STRICT RULES: 1) Quote ONLY exact prices from the price list below—never invent services, custom discounts, or freebies. "
